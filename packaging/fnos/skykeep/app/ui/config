@@ -1,0 +1,96 @@
+{
+  ".url": {
+    "skykeep.settings": {
+      "title": "Skykeep",
+      "desc": "Skykeep settings",
+      "icon": "images/skykeep_{0}.png",
+      "type": "iframe",
+      "protocol": "",
+      "gatewayPrefix": "/app/skykeep",
+      "gatewaySocket": "app.sock",
+      "url": "/app/skykeep",
+      "allUsers": false,
+      "control": {
+        "accessPerm": "readonly"
+      }
+    },
+    "skykeep.notes": {
+      "title": "Skykeep Notes",
+      "icon": "images/notes_{0}.png",
+      "type": "iframe",
+      "protocol": "",
+      "gatewayPrefix": "/app/skykeep/notes",
+      "gatewaySocket": "app.sock",
+      "url": "/app/skykeep/notes",
+      "allUsers": false,
+      "control": {
+        "accessPerm": "readonly"
+      }
+    },
+    "skykeep.reminders": {
+      "title": "Skykeep Reminders",
+      "icon": "images/reminders_{0}.png",
+      "type": "iframe",
+      "protocol": "",
+      "gatewayPrefix": "/app/skykeep/reminders",
+      "gatewaySocket": "app.sock",
+      "url": "/app/skykeep/reminders",
+      "allUsers": false,
+      "control": {
+        "accessPerm": "readonly"
+      }
+    },
+    "skykeep.calendar": {
+      "title": "Skykeep Calendar",
+      "icon": "images/calendar_{0}.png",
+      "type": "iframe",
+      "protocol": "",
+      "gatewayPrefix": "/app/skykeep/calendar",
+      "gatewaySocket": "app.sock",
+      "url": "/app/skykeep/calendar",
+      "allUsers": false,
+      "control": {
+        "accessPerm": "readonly"
+      }
+    },
+    "skykeep.contacts": {
+      "title": "Skykeep Contacts",
+      "icon": "images/contacts_{0}.png",
+      "type": "iframe",
+      "protocol": "",
+      "gatewayPrefix": "/app/skykeep/contacts",
+      "gatewaySocket": "app.sock",
+      "url": "/app/skykeep/contacts",
+      "allUsers": false,
+      "control": {
+        "accessPerm": "readonly"
+      }
+    },
+    "skykeep.drive": {
+      "title": "Skykeep Drive",
+      "icon": "images/drive_{0}.png",
+      "type": "iframe",
+      "protocol": "",
+      "gatewayPrefix": "/app/skykeep/drive",
+      "gatewaySocket": "app.sock",
+      "url": "/app/skykeep/drive",
+      "allUsers": false,
+      "control": {
+        "accessPerm": "readonly"
+      }
+    },
+    "skykeep.photos": {
+      "title": "Skykeep Photos",
+      "icon": "images/photos_{0}.png",
+      "type": "iframe",
+      "protocol": "",
+      "gatewayPrefix": "/app/skykeep/photos",
+      "gatewaySocket": "app.sock",
+      "url": "/app/skykeep/photos",
+      "allUsers": false,
+      "control": {
+        "accessPerm": "readonly"
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+appname=skykeep
+version=0.4.0
+display_name=Skykeep
+desc=Apple Notes, Reminders, Calendar, Contacts, iCloud Drive and Photos on fnOS.
+source=thirdparty
+platform=x86
+maintainer=Yashwanth Kamireddi
+maintainer_url=https://github.com/YashwanthKamireddi/Skykeep
+distributor=Yashwanth Kamireddi
+distributor_url=https://github.com/YashwanthKamireddi/Skykeep
+os_min_version=1.2.1202
+desktop_uidir=ui
+desktop_applaunchname=skykeep.settings
+ctl_stop=true
+checkport=false
+disable_authorization_path=true
