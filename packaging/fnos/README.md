@@ -92,3 +92,18 @@ npm --prefix packaging/fnos/frontend run build
 
 The test package needs a local install through fnOS's app center (or
 `appcenter-cli` as root) to exercise its gateway entries.
+
+## GitHub Actions
+
+[`.github/workflows/fnos.yml`](../../.github/workflows/fnos.yml) builds this
+package independently of the desktop CI. It triggers on pushes to the `fnos`
+branch (for changes that can affect the fnOS build) and on manual dispatch; the
+other workflows listen to `main`, pull requests, tags or their own branches, so
+a push to `fnos` runs this workflow alone. It can also be dispatched by hand
+from the `fnos` branch (or with `gh workflow run fnos.yml --ref fnos`).
+
+The workflow builds the Debian 12 image from `packaging/fnos/Dockerfile`, runs
+`cargo fmt`, Clippy and the fnOS tests in it, then runs
+`packaging/fnos/skykeep/build.sh` and uploads the unsigned `.fpk` and its
+SHA-256 file. Choose `release` in the dispatch to build a release binary instead
+of the default debug binary.

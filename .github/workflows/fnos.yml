@@ -1,0 +1,75 @@
+# The fnOS test package, built in the same Debian 12 environment as the local
+# dev container. This workflow is deliberately independent of ci.yml, release.yml
+# and the desktop/Android workflows: pushing to the fnos branch or dispatching
+# it manually runs this workflow alone.
+#
+# The package is unsigned (fnpack --nosign); it is for local installation only.
+name: fnOS package
+
+on:
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: "Cargo profile for skykeep-fnos"
+        type: choice
+        options: [debug, release]
+        default: debug
+  push:
+    branches: [fnos]
+    paths:
+      - .github/workflows/fnos.yml
+      - Cargo.toml
+      - Cargo.lock
+      - rust-toolchain.toml
+      - crates/**
+      - src/**
+      - packaging/fnos/**
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fnos-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Build the Debian 12 build image
+        run: docker build -f packaging/fnos/Dockerfile -t skykeep-fnos-build:ci packaging/fnos
+      - name: Rust checks and fnOS package
+        env:
+          SKYKEEP_FNOS_PROFILE: ${{ inputs.profile || 'debug' }}
+        run: |
+          docker run --rm \
+            -e "SKYKEEP_FNOS_PROFILE=${SKYKEEP_FNOS_PROFILE}" \
+            -e CARGO_INCREMENTAL=0 \
+            -e CARGO_TARGET_DIR=/tmp/skykeep-target \
+            -e CARGO_PROFILE_DEV_DEBUG=0 \
+            -e CARGO_PROFILE_TEST_DEBUG=0 \
+            -v "$PWD:/work" \
+            -w /work \
+            skykeep-fnos-build:ci \
+            bash -c '
+              set -euo pipefail
+              cargo fmt -p quince-fnos --check
+              cargo clippy -p quince-fnos --all-targets --locked -- -D warnings
+              cargo test -p quince-fnos --locked
+              packaging/fnos/skykeep/build.sh
+            '
+      - name: Checksum
+        run: |
+          cd packaging/fnos/skykeep
+          ls -lh skykeep.fpk
+          sha256sum skykeep.fpk | tee skykeep.fpk.sha256
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: skykeep-fnos-${{ inputs.profile || 'debug' }}
+          path: |
+            packaging/fnos/skykeep/skykeep.fpk
+            packaging/fnos/skykeep/skykeep.fpk.sha256
+          if-no-files-found: error
+          retention-days: 14
